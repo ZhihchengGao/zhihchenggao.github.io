@@ -129,7 +129,15 @@ layout: default
                       {%- endif -%}
                     </h3>
                     {% if project.role %}
-                      <span class="project-card-role">{{ project.role }}</span>
+                      {% comment %} `role` may hold Markdown links (e.g. a collaborator); web links open in a new tab. {% endcomment %}
+                      {% assign role_html = project.role
+                        | markdownify
+                        | remove: '<p>'
+                        | remove: '</p>'
+                        | strip
+                        | replace: '<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http'
+                      %}
+                      <span class="project-card-role">{{ role_html }}</span>
                     {% endif %}
                   </div>
                   {% if project.year %}
@@ -142,22 +150,27 @@ layout: default
               </div>
             {% endcapture %}
 
-            {% comment %} Cards without a url are not links, so a slider inside one can be dragged freely. {% endcomment %}
-            {% if project_url %}
-              <a
-                class="project-card"
-                href="{{ project_url }}"
-                {% if project.url contains '://' %}
-                  target="_blank" rel="noopener noreferrer"
-                {% endif %}
-              >
-                {{- card_inner -}}
-              </a>
-            {% else %}
-              <div class="project-card">{{- card_inner -}}</div>
-            {% endif %}
+            {% comment %}
+              A linked card is not one big <a>: links inside it (a collaborator in `role`) cannot nest in
+              another link. Instead an empty link is stretched over the whole card, and the inner links and
+              the before/after slider sit above it (see .project-card-link in _sass/_custom.scss).
+            {% endcomment %}
+            <div class="project-card{% if project_url %} project-card-linked{% endif %}">
+              {% if project_url %}
+                <a
+                  class="project-card-link"
+                  href="{{ project_url }}"
+                  aria-label="{{ project.title | escape }}"
+                  {% if project.url contains '://' %}
+                    target="_blank" rel="noopener noreferrer"
+                  {% endif %}
+                ></a>
+              {% endif %}
+              {{- card_inner -}}
+            </div>
           {% endfor %}
         </div>
+        <p class="home-projects-more">More to come!</p>
       </section>
 
       <script>

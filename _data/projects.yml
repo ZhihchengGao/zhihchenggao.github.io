@@ -9,7 +9,9 @@
 #   compare:     instead of `image`, a before/after slider over two 16:9 GIFs of
 #                the same length. Each side has a `label`, a `gif`, and a `poster`
 #                (a still of the GIF's first frame, shown while the GIFs load).
-#   role:        e.g. "Solo Project", "Team of 4"
+#   role:        e.g. "Solo Project", "Team of 4". May hold Markdown links, e.g.
+#                "With [Name](https://example.com)"; the link sits on top of the
+#                card link and opens in a new tab.
 #   year:        e.g. 2025
 #   description: one or two sentences
 
@@ -28,6 +30,22 @@
       label: Anonymized
       gif: projects/video-anonymization/anonymized.gif
       poster: projects/video-anonymization/anonymized.jpg
+
+- title: Quarterly
+  url: https://github.com/MaxLannal/Quarterly
+  # Top 16:9 of docs/screenshots/readme/home.png in the Quarterly repo.
+  image: projects/quarterly.jpg
+  role: With [Max Lan](https://maxlannal.github.io/Max-Lan/) (Ongoing)
+  year: 2026
+  description: Building UChicago's all-in-one course planning platform.
+
+- title: UChicago Course Planning Agent
+  url: https://github.com/ZhihchengGao/degree-plan-agent
+  # Landscape redraw of the repo's docs/images/agent-workflow.png.
+  image: projects/course-planning-agent.png
+  role: Solo Project
+  year: 2026
+  description: Agent workflow that helps student generate highly personalized, formally verified degree plans.
 
 - title: Keystone Citation Generator
   url: https://github.com/ZhihchengGao/keystone-citation-generator

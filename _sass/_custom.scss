@@ -349,9 +349,8 @@ $project-card-padding: 0.5rem;
   }
 }
 
-// The whole card is the link. Reset the theme's link colour and hover underline,
-// which would otherwise turn every line of the card maroon and underlined.
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: $project-card-padding;
@@ -362,19 +361,32 @@ $project-card-padding: 0.5rem;
   transition: border-color 0.2s ease-out;
 }
 
-.project-card:hover,
-.project-card:focus-visible {
-  color: inherit;
-  text-decoration: none;
-}
-
-a.project-card[href]:hover {
+.project-card-linked:hover {
   border-color: color-mix(in srgb, var(--global-theme-color) 45%, var(--global-divider-color));
 }
 
-.project-card:focus-visible {
+// On a linked card, an empty link covers the whole card, so a click anywhere opens
+// the project. Links in the role line and the before/after slider sit above it.
+.project-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.project-card-link:focus-visible {
   outline: 2px solid var(--global-theme-color);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.project-card-role a {
+  position: relative;
+  z-index: 2;
+  color: var(--global-theme-color);
+}
+
+.project-card-role a:hover {
+  text-decoration: underline;
 }
 
 // Inner radius = outer radius minus the padding, so the two curves stay concentric.
@@ -395,16 +407,18 @@ a.project-card[href]:hover {
   transition: transform 0.5s ease-out;
 }
 
-a.project-card[href]:hover .project-card-media img {
+.project-card-linked:hover .project-card-media img {
   transform: scale(1.03);
 }
 
 // Before/after slider (the `compare` field in _data/projects.yml). The "before"
 // image sits on top and is clipped to the left of --pos; the script in
-// _layouts/about.liquid sets --pos from 0 to 100 as the visitor drags.
+// _layouts/about.liquid sets --pos from 0 to 100 as the visitor drags. On a
+// linked card it sits above the card's link, so dragging never opens the project.
 .project-compare {
   position: absolute;
   inset: 0;
+  z-index: 2;
   cursor: ew-resize;
   // Horizontal drags move the slider; vertical swipes still scroll the page.
   touch-action: pan-y;
@@ -514,7 +528,7 @@ a.project-card[href]:hover .project-card-media img {
     color 0.2s ease-out;
 }
 
-a.project-card[href]:hover .project-card-arrow {
+.project-card-linked:hover .project-card-arrow {
   transform: translate(0.12em, -0.12em);
   color: var(--global-theme-color);
 }
@@ -532,7 +546,7 @@ a.project-card[href]:hover .project-card-arrow {
   transition: color 0.2s ease-out;
 }
 
-a.project-card[href]:hover .project-card-title {
+.project-card-linked:hover .project-card-title {
   color: var(--global-theme-color);
 }
 
@@ -562,6 +576,17 @@ a.project-card[href]:hover .project-card-title {
   line-height: 1.5;
 }
 
+// Faint note under the grid, in the same serif as the role and year lines.
+.home-projects-more {
+  margin: 1.25rem 0 0;
+  color: var(--global-text-color-light);
+  color: color-mix(in srgb, var(--global-text-color-light) 70%, transparent);
+  font-family: $font-serif;
+  font-size: 0.88rem;
+  font-weight: $serif-text-weight;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card,
   .project-card *,
@@ -569,7 +594,7 @@ a.project-card[href]:hover .project-card-title {
     transition: none !important;
   }
 
-  a.project-card[href]:hover .project-card-media img {
+  .project-card-linked:hover .project-card-media img {
     transform: none;
   }
 }
