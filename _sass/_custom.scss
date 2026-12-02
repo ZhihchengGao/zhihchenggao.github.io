@@ -277,9 +277,29 @@ h6,
   margin-top: 1rem;
 }
 
+// The icons come from two fonts with different box widths: Font Awesome centres
+// each glyph in a fixed 1.25em box, Academicons (Google Scholar) uses the glyph's
+// own narrower width. With the whitespace between links as the only separator,
+// the gaps came out uneven. Sizing every icon to its glyph and spacing them with
+// a flex `gap` makes the visible gaps equal.
 .profile .social .contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
   font-size: 1.35rem;
   line-height: 1.8;
+}
+
+.profile .social .contact-icons i {
+  --fa-width: auto;
+}
+
+// The Scholar glyph carries ~0.07em of blank side bearing on each side, which
+// the Font Awesome brand glyphs do not; cancel it so its gap matches the others.
+.profile .social .contact-icons .ai-google-scholar {
+  margin-inline: -0.07em;
 }
 
 .profile .social .contact-icons a img {
